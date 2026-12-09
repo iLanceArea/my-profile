@@ -12,8 +12,9 @@ import withLogger from './hoc/withLogger';
 import './styles/global.css';
 import './styles/variables.scss';
 
-// React Suspense (Lazy loading the Contact page)
+// React Suspense (Lazy loading ng mga page)
 const Contact = lazy(() => import('./pages/Contact'));
+const Gallery = lazy(() => import('./pages/Gallery'));
 
 // Wrapping ProjectCard with our HOC
 const LoggedProjectCard = withLogger(ProjectCard, 'ProjectCard');
@@ -47,6 +48,11 @@ const PortfolioContent = () => {
     setSelectedProject(title);
   }, []);
 
+  // Stable na function para sa Modal (para hindi mag-reset ang ESC listener)
+  const handleCloseModal = useCallback(() => {
+    setSelectedProject(null);
+  }, []);
+
   // useTransition for non-urgent UI filter updates
   const handleFilterChange = (newFilter) => {
     startTransition(() => {
@@ -75,6 +81,14 @@ const PortfolioContent = () => {
             }
           />
           <Route
+            path="/gallery"
+            element={
+              <Suspense fallback={<div>Loading Gallery...</div>}>
+                <Gallery />
+              </Suspense>
+            }
+          />
+          <Route
             path="/contact"
             element={
               <Suspense fallback={<div>Loading Contact page...</div>}>
@@ -85,10 +99,10 @@ const PortfolioContent = () => {
         </Routes>
       </main>
 
-      {/* React Portal Modal */}
+      {/* React Portal Modal (para sa Projects) */}
       <Modal
         isOpen={!!selectedProject}
-        onClose={() => setSelectedProject(null)}
+        onClose={handleCloseModal}
         projectTitle={selectedProject}
       />
     </div>
