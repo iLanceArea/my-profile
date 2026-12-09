@@ -1,94 +1,84 @@
-import React, { useState, useRef, forwardRef } from 'react';
+import { useState } from "react";
 
-// React forwardRef component
-const CustomInput = forwardRef((props, ref) => (
-  <input ref={ref} {...props} style={{ width: '100%', padding: '8px', marginBottom: '10px' }} />
-));
+const initial = {
+  name: "",
+  email: "",
+  message: "",
+  topic: "Collaboration",
+  subscribe: false,
+  reply: "email",
+};
 
-const ContactForm = () => {
-  // Multiple Input Fields handled in one state object
-  const [formData, setFormData] = useState({
-    name: '',
-    inquiryType: 'Internship', // Select
-    message: '',               // Textarea
-    subscribe: false,          // Checkbox
-    contactMethod: 'Email'     // Radio
-  });
+function ContactForm({ onSend }) {
+  const [form, setForm] = useState(initial);
 
-  const nameInputRef = useRef(null); // useRef Hook
-
+  // Isang handler para sa lahat ng input (gumagamit ng name attribute)
   const handleChange = (e) => {
-    const { name, value, type, checked } = e.target; // Destructuring
-    setFormData(prev => ({
-      ...prev, // Spread Operator
-      [name]: type === 'checkbox' ? checked : value
-    }));
+    const { name, value, type, checked } = e.target;
+    setForm({ ...form, [name]: type === "checkbox" ? checked : value });
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault();
-    alert(`Salamat, ${formData.name}! Your ${formData.inquiryType} message was sent.`);
+    e.preventDefault(); // para hindi mag-reload ang page
+    onSend(form);
+    setForm(initial);
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ marginTop: '2rem', maxWidth: '500px' }}>
-      <h3>Connect with Me</h3>
+    <form onSubmit={handleSubmit} className="form">
+      <label>
+        Name
+        <input name="name" value={form.name} onChange={handleChange} required />
+      </label>
 
-      <button type="button" className="ghost" onClick={() => nameInputRef.current.focus()} style={{ margin: '10px 0' }}>
-        Focus Name Input
-      </button>
+      <label>
+        Email
+        <input name="email" type="email" value={form.email} onChange={handleChange} required />
+      </label>
 
-      {/* Text Input with forwardRef */}
-      <CustomInput
-        ref={nameInputRef}
-        type="text"
-        name="name"
-        placeholder="Recruiter / Classmate Name"
-        value={formData.name}
-        onChange={handleChange}
-        required
-      />
+      <label>
+        Topic
+        <select name="topic" value={form.topic} onChange={handleChange}>
+          <option>Collaboration</option>
+          <option>Internship / OJT</option>
+          <option>Say hi</option>
+        </select>
+      </label>
 
-      {/* Select Dropdown */}
-      <label>Purpose: </label>
-      <select name="inquiryType" value={formData.inquiryType} onChange={handleChange}>
-        <option value="Internship">OJT / Internship Opportunity</option>
-        <option value="Collab">APC Hackathon / Org Collab</option>
-        <option value="Freelance">Freelance Web Project</option>
-      </select>
+      <label>
+        Message
+        <textarea name="message" rows="4" value={form.message} onChange={handleChange} />
+      </label>
 
-      {/* Radio Buttons */}
-      <div style={{ margin: '10px 0' }}>
-        <span>Preferred Reply: </span>
-        <label>
-          <input type="radio" name="contactMethod" value="Email" checked={formData.contactMethod === 'Email'} onChange={handleChange} /> Email
-        </label>
-        <label style={{ marginLeft: '10px' }}>
-          <input type="radio" name="contactMethod" value="LinkedIn" checked={formData.contactMethod === 'LinkedIn'} onChange={handleChange} /> LinkedIn
-        </label>
-      </div>
+      <label className="inline">
+        <input
+          type="checkbox"
+          name="subscribe"
+          checked={form.subscribe}
+          onChange={handleChange}
+        />
+        Send me updates
+      </label>
 
-      {/* Textarea */}
-      <textarea
-        name="message"
-        rows="4"
-        placeholder="Write your message here..."
-        value={formData.message}
-        onChange={handleChange}
-        style={{ width: '100%', padding: '8px' }}
-      />
+      <fieldset>
+        <legend>Preferred reply</legend>
+        {["email", "messenger"].map((opt) => (
+          <label key={opt} className="inline">
+            <input
+              type="radio"
+              name="reply"
+              value={opt}
+              checked={form.reply === opt}
+              onChange={handleChange}
+            />
+            {opt}
+          </label>
+        ))}
+      </fieldset>
 
-      {/* Checkbox */}
-      <div style={{ margin: '10px 0' }}>
-        <label>
-          <input type="checkbox" name="subscribe" checked={formData.subscribe} onChange={handleChange} />
-          {' '}Send me a copy of your Resume (PDF)
-        </label>
-      </div>
-
-      <button type="submit">Send Message</button>
+      <button type="submit">Send</button>
     </form>
   );
-};
+}
 
 export default ContactForm;

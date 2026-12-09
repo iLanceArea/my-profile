@@ -19,6 +19,7 @@ export class Achievement {
 
 export const achievements = [
   new Achievement(1, "Division Chess Runner Up", 2023,),
+  new Achievement(1, "NC II Holder (Computer System Servicing)", 2024,),
   new Achievement(2, "With High Honors", 2024,),
   new Achievement(3, "Secretariat Assistant Director", 2026, ),
 ];

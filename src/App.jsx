@@ -1,7 +1,7 @@
-import { profile } from "./data/profile";
 import React, { useState, useEffect, useMemo, useCallback, useTransition, useContext, Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider, ThemeContext } from './context/ThemeContext';
+import { profile } from './data/profile';
 import Header from './components/Header';
 import LegacyBadge from './components/LegacyBadge';
 import ProjectCard from './components/ProjectCard';
@@ -12,10 +12,8 @@ import withLogger from './hoc/withLogger';
 import './styles/global.css';
 import './styles/variables.scss';
 
-const NAME = 'Lance Eleria'; 
-
-// React Suspense (Lazy loading the Contact Form)
-const ContactForm = lazy(() => import('./components/ContactForm'));
+// React Suspense (Lazy loading the Contact page)
+const Contact = lazy(() => import('./pages/Contact'));
 
 // Wrapping ProjectCard with our HOC
 const LoggedProjectCard = withLogger(ProjectCard, 'ProjectCard');
@@ -59,11 +57,11 @@ const PortfolioContent = () => {
   return (
     <div style={{ minHeight: '100vh' }}>
       <LegacyBadge />
-      <Header name={NAME} darkMode={state.darkMode} onToggle={() => dispatch({ type: 'TOGGLE_THEME' })} />
+      <Header name={profile.name} darkMode={state.darkMode} onToggle={() => dispatch({ type: 'TOGGLE_THEME' })} />
 
       <main className="container">
         <Routes>
-          <Route path="/" element={<Home name={NAME} />} />
+          <Route path="/" element={<Home name={profile.name} />} />
           <Route
             path="/projects"
             element={
@@ -79,8 +77,8 @@ const PortfolioContent = () => {
           <Route
             path="/contact"
             element={
-              <Suspense fallback={<div>Loading Contact Form...</div>}>
-                <ContactForm />
+              <Suspense fallback={<div>Loading Contact page...</div>}>
+                <Contact />
               </Suspense>
             }
           />
