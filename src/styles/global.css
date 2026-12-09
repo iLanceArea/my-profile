@@ -38,3 +38,11 @@ input[type='text'], select, textarea { background: var(--card); color: var(--tex
 @media (min-width: 768px) { .project-grid { grid-template-columns: repeat(2, 1fr); } }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+.achievements { padding: 2rem 1rem; max-width: 1000px; margin: 0 auto; }
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.filters button { padding: .4rem .9rem; border: 1px solid #e4002b; background: transparent; color: inherit; cursor: pointer; }
+.filters button.active { background: #e4002b; color: #fff; }
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { border: 1px solid #e4002b; padding: 1rem; transition: transform .2s ease; }
+.card:hover { transform: translateY(-4px); }
