@@ -152,3 +152,10 @@ input[type='text'], select, textarea { background: var(--card); color: var(--tex
   border: 1px solid var(--border);
   border-radius: 6px;
 }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}

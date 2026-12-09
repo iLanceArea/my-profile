@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import TextField from "./TextField";
 
 const initial = {
   name: "",
@@ -11,30 +12,44 @@ const initial = {
 
 function ContactForm({ onSend }) {
   const [form, setForm] = useState(initial);
+  const nameRef = useRef(null); // useRef
 
-  // Isang handler para sa lahat ng input (gumagamit ng name attribute)
+  // Mag-focus sa Name field pagbukas ng page
+  useEffect(() => {
+    nameRef.current.focus();
+  }, []);
+
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
     setForm({ ...form, [name]: type === "checkbox" ? checked : value });
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault(); // para hindi mag-reload ang page
+    e.preventDefault();
     onSend(form);
     setForm(initial);
+    nameRef.current.focus(); // bumalik ang cursor sa Name
   };
 
   return (
     <form onSubmit={handleSubmit} className="form">
-      <label>
-        Name
-        <input name="name" value={form.name} onChange={handleChange} required />
-      </label>
+      <TextField
+        label="Name"
+        name="name"
+        ref={nameRef}
+        value={form.name}
+        onChange={handleChange}
+        required
+      />
 
-      <label>
-        Email
-        <input name="email" type="email" value={form.email} onChange={handleChange} required />
-      </label>
+      <TextField
+        label="Email"
+        name="email"
+        type="email"
+        value={form.email}
+        onChange={handleChange}
+        required
+      />
 
       <label>
         Topic
