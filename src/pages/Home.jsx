@@ -6,7 +6,7 @@ import Section from "../components/Section";
 import StatBox from "../components/StatBox";
 import withReveal from "../hoc/withReveal";
 import { achievements, profile } from "../data/profile";
-import { about, hero, journey, projects, skillList } from "../data/portfolio";
+import { about, extraProfiles, hero, journey, projects, skillList } from "../data/portfolio";
 
 // Suspense: naglo-load lang ang Contact kapag kailangan na
 const Contact = lazy(() => import("./Contact"));
@@ -30,12 +30,28 @@ function JourneyItem({ item, index }) {
   );
 }
 
-// HOC: nagbibigay ng reveal animation sa scroll
+function ProfileCard({ item }) {
+  return (
+    <a className="profile-card" href={item.url} target="_blank" rel="noreferrer">
+      <strong>{item.label}</strong>
+      <span className="cta">{item.cta} →</span>
+    </a>
+  );
+}
+
+// HOC: reveal animation habang nag-i-scroll
 const RevealProjectCard = withReveal(ProjectCard);
 const RevealJourneyItem = withReveal(JourneyItem);
+const RevealProfileCard = withReveal(ProfileCard);
 
 const projectFilters = ["All", "Completed", "In progress"];
 const skillGroups = ["All", ...new Set(skillList.map((s) => s.group))];
+
+// Lalabas lang ang mga profile na may url
+const profiles = [
+  { id: "github", label: "GitHub", cta: "Follow", url: profile.github },
+  ...extraProfiles,
+].filter((p) => p.url);
 
 const Home = ({ name }) => {
   const [projectFilter, setProjectFilter] = useState("All");
@@ -66,31 +82,37 @@ const Home = ({ name }) => {
     <>
       {/* HERO */}
       <section id="home" className="hero">
-        <div>
-          {hero.photo && (
-            <img
-              className="avatar"
-              src={`${import.meta.env.BASE_URL}${hero.photo}`}
-              alt={`Portrait of ${name}`}
-            />
-          )}
-          <p className="eyebrow">{hero.eyebrow}</p>
-          <h1>
-            Hi, I'm <span>{name}</span>
-          </h1>
-          <p className="slogan">{hero.slogan}</p>
-          <p className="lead">{hero.intro}</p>
-          <div className="hero-actions">
-            <button className="btn" onClick={() => scrollToId("contact")}>
-              Let's Connect
-            </button>
-            <button className="btn ghost" onClick={() => scrollToId("projects")}>
-              View Projects
-            </button>
-            <a className="btn ghost" href={profile.github} target="_blank" rel="noreferrer">
-              GitHub
+        {hero.photo && (
+          <img
+            className="avatar"
+            src={`${import.meta.env.BASE_URL}${hero.photo}`}
+            alt={`Portrait of ${name}`}
+          />
+        )}
+        {hero.badge && <span className="badge">{hero.badge}</span>}
+        <p className="greeting">{hero.greeting}</p>
+        <h1 className="grad">{name}</h1>
+        <p className="role">{hero.role}</p>
+        <p className="slogan">{hero.slogan}</p>
+        <p className="lead">{hero.intro}</p>
+
+        <div className="hero-actions">
+          <button className="btn" onClick={() => scrollToId("contact")}>
+            Let's Connect
+          </button>
+          <button className="btn ghost" onClick={() => scrollToId("projects")}>
+            View Projects
+          </button>
+          {hero.resume && (
+            <a
+              className="btn ghost"
+              href={`${import.meta.env.BASE_URL}${hero.resume}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View Resume
             </a>
-          </div>
+          )}
         </div>
 
         <div className="stats">
@@ -102,7 +124,7 @@ const Home = ({ name }) => {
       </section>
 
       {/* ABOUT */}
-      <Section id="about" eyebrow="Behind the code" title="About Me">
+      <Section id="about" eyebrow="Who I am" title="About Me">
         <div className="about">
           {about.map((text) => (
             <p key={text}>{text}</p>
@@ -110,8 +132,8 @@ const Home = ({ name }) => {
         </div>
       </Section>
 
-      {/* JOURNEY */}
-      <Section id="journey" eyebrow="Education & experience" title="My Journey">
+      {/* EXPERIENCE */}
+      <Section id="experience" eyebrow="Where I've been" title="Experience & Education">
         <div className="timeline">
           {journey.map((item, i) => (
             <RevealJourneyItem key={item.id} item={item} index={i} />
@@ -120,7 +142,7 @@ const Home = ({ name }) => {
       </Section>
 
       {/* PROJECTS */}
-      <Section id="projects" eyebrow="What I've built" title="Projects Showcase">
+      <Section id="projects" eyebrow="Things I've made" title="Projects Showcase">
         <div className="filters">
           {projectFilters.map((f) => (
             <button
@@ -144,7 +166,7 @@ const Home = ({ name }) => {
       </Section>
 
       {/* SKILLS */}
-      <Section id="skills" eyebrow="Core expertise" title="Technical Skills">
+      <Section id="skills" eyebrow="My toolkit" title="Technical Skills">
         <div className="filters">
           {skillGroups.map((g) => (
             <button
@@ -156,17 +178,29 @@ const Home = ({ name }) => {
             </button>
           ))}
         </div>
-        <ul className="chips big">
+        <ul className="skill-grid">
           {visibleSkills.map((s) => (
-            <li key={s.name}>{s.name}</li>
+            <li key={s.name} className="skill-tile">
+              {s.name}
+              <small>{s.group}</small>
+            </li>
           ))}
         </ul>
       </Section>
 
-      {/* ACHIEVEMENTS (galing sa profile.js mo) */}
+      {/* ACHIEVEMENTS (galing sa profile.js) */}
       <div id="achievements">
         <AchievementList />
       </div>
+
+      {/* WEB PRESENCE */}
+      <Section id="profiles" eyebrow="Find me online" title="Web Presence">
+        <div className="grid">
+          {profiles.map((p) => (
+            <RevealProfileCard key={p.id} item={p} />
+          ))}
+        </div>
+      </Section>
 
       {/* CONTACT */}
       <div id="contact">
