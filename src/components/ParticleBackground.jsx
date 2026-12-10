@@ -8,7 +8,7 @@ function ParticleBackground({ dark }) {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const color = dark ? "167, 139, 250" : "109, 40, 217";
+    const color = dark ? "96, 165, 250" : "37, 99, 235";
     let w = 0;
     let h = 0;
     let raf = 0;

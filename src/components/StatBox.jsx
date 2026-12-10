@@ -1,29 +1,41 @@
 import styled from "styled-components";
 
-// Ang styles ay nakasulat sa JavaScript at may props
+// CSS-in-JS: asul na theme, sumusunod sa Light/Dark mode
 const Box = styled.div`
   padding: 1rem;
-  border: 1px solid #e4002b;
-  background: ${(props) => (props.$highlight ? "#e4002b" : "transparent")};
-  color: ${(props) => (props.$highlight ? "#fff" : "inherit")};
+  border-radius: 16px;
   text-align: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid ${(p) => (p.$highlight ? "transparent" : "var(--border)")};
+  background: ${(p) =>
+    p.$highlight ? "linear-gradient(135deg, #0284c7, #0891b2)" : "var(--card)"};
+  color: ${(p) => (p.$highlight ? "#fff" : "var(--text)")};
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-2);
+    box-shadow: 0 10px 28px rgba(34, 211, 238, 0.25);
+  }
+`;
+
+const Value = styled.strong`
+  display: block;
+  font-size: 1.6rem;
+  color: ${(p) => (p.$highlight ? "#fff" : "var(--accent-2)")};
 `;
 
 const Label = styled.small`
   display: block;
-  opacity: 0.8;
+  opacity: 0.85;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-`;
-
-const Value = styled.strong`
-  font-size: 1.5rem;
 `;
 
 function StatBox({ label, value, highlight = false }) {
   return (
     <Box $highlight={highlight}>
-      <Value>{value}</Value>
+      <Value $highlight={highlight}>{value}</Value>
       <Label>{label}</Label>
     </Box>
   );

@@ -1,26 +1,26 @@
 :root {
-  --bg: #f5f3ff;
-  --card: rgba(255, 255, 255, 0.75);
-  --text: #1e1b2e;
-  --muted: #5b5775;
-  --border: rgba(109, 40, 217, 0.18);
-  --accent: #7c3aed;
+  --bg: #eff6ff;
+  --card: rgba(255, 255, 255, 0.8);
+  --text: #0f172a;
+  --muted: #475569;
+  --border: rgba(37, 99, 235, 0.2);
+  --accent: #2563eb;
   --accent-2: #0891b2;
-  --accent-rgb: 124, 58, 237;
-  --nav-bg: rgba(245, 243, 255, 0.8);
+  --accent-rgb: 37, 99, 235;
+  --nav-bg: rgba(239, 246, 255, 0.85);
   --radius: 16px;
 }
 
 body.dark {
-  --bg: #030014;
+  --bg: #020617;
   --card: rgba(255, 255, 255, 0.04);
-  --text: #f4f2ff;
-  --muted: #a8a3c7;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
   --border: rgba(255, 255, 255, 0.1);
-  --accent: #8b5cf6;
+  --accent: #3b82f6;
   --accent-2: #22d3ee;
-  --accent-rgb: 139, 92, 246;
-  --nav-bg: rgba(3, 0, 20, 0.7);
+  --accent-rgb: 59, 130, 246;
+  --nav-bg: rgba(2, 6, 23, 0.7);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -73,7 +73,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
 .btn {
   display: inline-block;
   padding: 0.7rem 1.5rem;
-  background: linear-gradient(135deg, var(--accent), #6d28d9);
+  background: linear-gradient(135deg, var(--accent), #1d4ed8);
   color: #fff;
   border: 1px solid transparent;
   border-radius: 999px;
@@ -143,7 +143,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
 }
 .filters button:hover { border-color: var(--accent); }
 .filters button.active {
-  background: linear-gradient(135deg, var(--accent), #6d28d9);
+  background: linear-gradient(135deg, var(--accent), #1d4ed8);
   border-color: transparent;
   color: #fff;
 }
@@ -240,7 +240,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
   padding: 0.65rem 1.25rem;
   font-weight: 700;
   color: #fff;
-  background: linear-gradient(135deg, var(--accent), #6d28d9);
+  background: linear-gradient(135deg, var(--accent), #1d4ed8);
   border: 0;
   border-radius: 999px;
 }
@@ -260,7 +260,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
 
 .portal-overlay {
   position: fixed; inset: 0; z-index: 1000;
-  background: rgba(3, 0, 20, 0.8);
+  background: rgba(2, 6, 23, 0.8);
   backdrop-filter: blur(4px);
   display: flex; align-items: center; justify-content: center; padding: 1rem;
 }
