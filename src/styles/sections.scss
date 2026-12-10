@@ -1,0 +1,156 @@
+$accent: #e4002b;
+$radius: 14px;
+
+/* ===== Hero ===== */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  grid-template-columns: 1fr;
+  padding: 5rem 0 3rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -10% -20% auto -20%;
+    height: 420px;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 30% 0%, rgba(var(--accent-rgb), 0.35), transparent 65%);
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 8vw, 4.5rem);
+    line-height: 1.05;
+    text-transform: uppercase;
+    font-weight: 900;
+
+    span {
+      color: $accent;
+    }
+  }
+
+  .slogan {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    font-weight: 700;
+    margin: 0.75rem 0;
+  }
+
+  .lead {
+    color: var(--muted);
+    max-width: 55ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .avatar {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid $accent;
+    margin-bottom: 1rem;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  @media (min-width: 800px) {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+/* ===== Journey timeline ===== */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  padding-left: 1.75rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0.45rem;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    width: 2px;
+    background: linear-gradient($accent, transparent);
+  }
+
+  .journey-item {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: $radius;
+    padding: 1.25rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: -1.65rem;
+      top: 1.5rem;
+      width: 0.8rem;
+      height: 0.8rem;
+      border-radius: 50%;
+      background: $accent;
+      box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.25);
+    }
+
+    .num {
+      color: $accent;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    h3 {
+      margin: 0.2rem 0;
+    }
+
+    .role {
+      font-weight: 600;
+    }
+
+    .period {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 0.6rem;
+    }
+
+    ul {
+      padding-left: 1.1rem;
+      color: var(--muted);
+    }
+  }
+}
+
+/* ===== Footer ===== */
+.footer {
+  margin-top: 4rem;
+  padding: 2rem 1.25rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--muted);
+
+  strong {
+    color: var(--text);
+  }
+
+  a {
+    color: $accent;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

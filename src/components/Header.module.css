@@ -1,17 +1,91 @@
 .navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 1rem 2rem;
-  background: #0a0a0a;
-  color: white;
-  border-bottom: 4px solid #e2012d;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1.25rem;
+  background: var(--nav-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--accent);
 }
-.brand { font-family: 'Barlow Condensed', sans-serif; font-size: 1.6rem; font-weight: 800; text-transform: uppercase; }
-.links { display: flex; align-items: center; gap: 15px; }
-.link { color: white; text-decoration: none; font-weight: 600; padding-bottom: 2px; border-bottom: 2px solid transparent; }
-.link:hover { border-bottom-color: #e2012d; }
 
-@media (max-width: 600px) {
-  .navbar { flex-direction: column; gap: 0.5rem; padding: 1rem; }
+.brand {
+  background: none;
+  border: 0;
+  color: var(--text);
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.link {
+  background: none;
+  border: 0;
+  color: var(--text);
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.link:hover {
+  color: var(--accent);
+}
+
+.toggle {
+  margin-left: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.menuBtn {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.4rem 0.7rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 960px) {
+  .menuBtn {
+    display: block;
+  }
+
+  .links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.75rem 1.25rem 1rem;
+    background: var(--bg);
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .open {
+    display: flex;
+  }
+
+  .toggle {
+    margin: 0.5rem 0 0;
+  }
 }

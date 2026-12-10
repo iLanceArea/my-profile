@@ -1,35 +1,42 @@
-import React from 'react';
-
-const ProjectCard = ({ title, course, techStack, isCompleted, onSelect }) => {
-  // CSS-in-JS Object
-  const cardStyle = {
-    border: '1px solid var(--border)',
-    borderLeft: `6px solid ${isCompleted ? '#e2012d' : '#f2a900'}`, // Ternary Operator
-    borderRadius: '4px',
-    padding: '1.2rem',
-    backgroundColor: 'var(--card)',
-    color: 'var(--text)',
-  };
-
-  // JSX If Statement (handled via variable before return)
-  let statusBadge;
-  if (isCompleted) {
-    statusBadge = <span style={{ color: '#e2012d', fontWeight: 'bold' }}>✓ Completed</span>;
-  } else {
-    statusBadge = <span style={{ color: '#f2a900', fontWeight: 'bold' }}>⏳ Ongoing Project</span>;
-  }
+function ProjectCard({ project, onSelect }) {
+  const { title, type, date, description, tech, isCompleted, live, github } = project;
 
   return (
-    <div style={cardStyle}>
-      <h3>{title}</h3> {/* JSX Expression */}
-      <p><small>Subject: {course}</small></p>
-      <p>Tech: {techStack.join(', ')}</p>
-      <div style={{ margin: '10px 0' }}>{statusBadge}</div>
+    <article className="project-card">
+      <div className="project-meta">
+        <span className="tag">{type}</span>
+        <span className="date">{date}</span>
+      </div>
 
-      {/* React Events */}
-      <button onClick={() => onSelect(title)}>View Details</button>
-    </div>
+      <h3>{title}</h3>
+      <p>{description}</p>
+
+      <ul className="chips">
+        {tech.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
+
+      <div className="card-actions">
+        <button className="btn small" onClick={() => onSelect(project)}>
+          Details
+        </button>
+        {live && (
+          <a className="btn small ghost" href={live} target="_blank" rel="noreferrer">
+            Live
+          </a>
+        )}
+        {github && (
+          <a className="btn small ghost" href={github} target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+        )}
+        <span className={`status ${isCompleted ? "done" : "wip"}`}>
+          {isCompleted ? "Completed" : "In progress"}
+        </span>
+      </div>
+    </article>
   );
-};
+}
 
 export default ProjectCard;
